@@ -1,0 +1,21 @@
+version: 2                      # optional in 1.12, harmless
+
+sources:                        # a list: each "- name:" is one source
+  - name: job_funnel                  # the label inside source('shop', ...)
+    description: all the jobs from different public api´s
+    schema: public            # where the tables actually live
+    tables:                     # a list of the tables in that schema
+      - name: opportunities
+        description: one captured posting
+      - name: job_details
+        description: the extracted fields for one opportunity, exactly 1:1
+      - name: labels
+        description: one label; no unique constraint on opportunity_id, even though today it’s one per opportunity
+      - name: applications
+        description: one application; same caveat
+      - name: application_events
+        description: one stage change of an application
+      - name: companies
+        description: one company
+      - name: sources
+        description: one configured job board adapter
