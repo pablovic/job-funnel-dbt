@@ -7,6 +7,11 @@ sources:                        # a list: each "- name:" is one source
     tables:                     # a list of the tables in that schema
       - name: opportunities
         description: one captured posting
+        config:
+          loaded_at_field: created_at
+          freshness:
+            warn_after: {count: 44, period: hour}
+            error_after: {count: 48, period: hour}
       - name: job_details
         description: the extracted fields for one opportunity, exactly 1:1
       - name: labels
