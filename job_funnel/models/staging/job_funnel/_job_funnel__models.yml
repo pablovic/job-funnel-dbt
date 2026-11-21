@@ -1,0 +1,52 @@
+models:
+  - name: stg_job_funnel__opportunities
+    description: One row per opportunity in the job funnel.
+    columns:
+      - name: opportunity_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['rejected_by_rules','scored', 'labeled','new', 'archived', 'applied']
+      - name: vertical
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['job']
+                
+      - name: content_hash
+        data_tests:
+          - unique:
+              config:
+                severity: error
+      - name: source_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('job_funnel', 'sources')
+                field: id
+      - name: title
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: url
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: captured_at
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: created_at
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+     

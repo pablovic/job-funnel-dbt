@@ -1,16 +1,16 @@
 version: 2                      # optional in 1.12, harmless
 
-sources:                        # a list: each "- name:" is one source
-  - name: job_funnel                  # the label inside source('shop', ...)
+sources:                        
+  - name: job_funnel                  
     description: all the jobs from different public api´s
-    schema: public            # where the tables actually live
-    tables:                     # a list of the tables in that schema
+    schema: public            
+    tables:                     
       - name: opportunities
         description: one captured posting
         config:
           loaded_at_field: created_at
           freshness:
-            warn_after: {count: 44, period: hour}
+            warn_after: {count: 36, period: hour}
             error_after: {count: 48, period: hour}
       - name: job_details
         description: the extracted fields for one opportunity, exactly 1:1
