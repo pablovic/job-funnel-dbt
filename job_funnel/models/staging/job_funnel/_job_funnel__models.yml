@@ -124,5 +124,45 @@ models:
           - not_null:
               config:
                 severity: error
-              
+
+
+  - name: stg_job_funnel__applications
+    description: One row per application in the job funnel.
+    columns:
+      - name: application_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: opportunity_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          
+      - name: cv_variant
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ic', 'lead']
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ats', 'backfill']
+              config:
+                severity: warn
+
+      - name: applied_at
+        data_tests:
+          - not_null:
+              config:
+                severity: error
               
