@@ -93,6 +93,36 @@ models:
                 values: [hour, month, year]
       
                 
-
-
-        
+  - name: stg_job_funnel__labels
+    description: One row per label id in the job funnel.
+    columns:
+      - name: label_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: opportunity_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          
+      - name: verdict
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['yes', 'maybe', 'no']
+      - name: labeled_at
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+              
+              
