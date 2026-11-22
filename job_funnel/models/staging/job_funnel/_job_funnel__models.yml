@@ -165,4 +165,34 @@ models:
           - not_null:
               config:
                 severity: error
-              
+
+
+  - name: stg_job_funnel__application_events
+    description: One row per application event in the job funnel.
+    columns:
+      - name: application_event_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: application_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__applications')
+                field: application_id
+      
+          
+      - name: stage
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['applied', 'ack', 'screening', 'technical', 'onsite', 'offer', 'rejected', 'withdrawn', 'ghosted']
+      
+
+      - name: occurred_at
+        data_tests:
+          - not_null:
+              config:
+                severity: error
