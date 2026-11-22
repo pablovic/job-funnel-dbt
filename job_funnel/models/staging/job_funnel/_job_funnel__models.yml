@@ -49,4 +49,50 @@ models:
           - not_null:
               config:
                 severity: error
-     
+
+
+  - name: stg_job_funnel__job_details
+    description: One row per opportunity in the job funnel.
+    columns:
+      - name: opportunity_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: seniority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['junior', 'mid', 'senior', 'staff', 'lead', 'manager', 'head', 'unknown']
+      - name: remote
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['remote_global', 'remote_country', 'hybrid', 'onsite', 'unknown']
+      - name: company_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('job_funnel', 'companies')
+                field: id
+      - name: comp_currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BRL, EUR, USD]
+              config:
+                severity: warn
+      - name: comp_period
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [hour, month, year]
+      
+                
+
+
+        
