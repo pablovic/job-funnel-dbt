@@ -1,0 +1,14 @@
+job_funnel:
+  outputs:
+    ci:
+      dbname: neondb
+      host: "{{ env_var('DBT_NEON_HOST') }}"
+      pass: "{{ env_var('DBT_NEON_PASSWORD') }}"
+      sslmode: require
+      connect_timeout: 10
+      port: 5432
+      schema: analytics
+      threads: 4
+      type: postgres
+      user: dbt_transformer
+  target: ci
