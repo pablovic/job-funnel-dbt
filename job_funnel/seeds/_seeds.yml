@@ -1,0 +1,16 @@
+seeds:
+  - name: title_family_rules
+    description: title rules in priority order, first match wins, and 7 as the fallback.
+    columns:
+      - name: priority
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: family
+        data_tests:
+          - unique
+          - not_null
+      - name: pattern
+        data_tests:
+          - not_null

@@ -1,0 +1,8 @@
+priority,family,pattern
+1,Analytics engineer,(analytics engineer|engenheir[oa] de analytics)
+2,Data science / ML,(scientist|cientista|machine learning|\mml\M|\mai engineer|mlops)
+3,Data engineer,(data engineer|engenheir[oa] de dados|data platform|\metl\M|data architect|arquitet[oa] de dados|data infrastructure)
+4,BI,(business intelligence|\mbi\M|power bi|tableau|looker|reporting|visuali)
+5,Product / growth analyst,(product analy|product data|growth|marketing analy|experimentation|analista de produto)
+6,Data / business analyst,(analy|analista|insights|\mdata\M|dados|analytics)
+7,Other (non-data),.*

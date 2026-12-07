@@ -30,3 +30,9 @@ models:
   job_funnel:
     staging:
       +materialized: view
+
+seeds:                    
+  job_funnel:         
+    title_family_rules:          
+      +column_types:      
+        priority: integer  
