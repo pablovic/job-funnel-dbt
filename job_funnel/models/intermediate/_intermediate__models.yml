@@ -46,7 +46,9 @@ models:
       - name: area
         data_tests:
           - not_null
-          
+
+
+
   - name: int_opportunities__pay_market
     description: One row per opportunity in the job funnel.
     columns:
