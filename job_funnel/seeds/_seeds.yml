@@ -14,3 +14,19 @@ seeds:
       - name: pattern
         data_tests:
           - not_null
+
+
+  - name: skill_patterns
+    description: the skill patterns from the market dashboard, matched against each posting's lowercased text.
+    columns:
+      - name: skill
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: area
+        data_tests:
+          - not_null
+      - name: pattern
+        data_tests:
+          - not_null
