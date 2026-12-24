@@ -22,7 +22,9 @@ renamed as (
         asks_dbt as asks_dbt,
         tech_tags,
         domain_tags,
-        extraction
+        extraction,
+        extraction ->> 'geo_scope' as geo_scope,
+        extraction ->> 'geo_quote' as geo_quote
     from source
 
 )
