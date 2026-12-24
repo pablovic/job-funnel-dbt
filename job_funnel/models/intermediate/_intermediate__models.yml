@@ -22,3 +22,28 @@ models:
               arguments:
                 to: ref('title_family_rules')
                 field: family
+
+
+  - name: int_opportunities__skill_mentions
+    description: One row per opportunity in the job funnel.
+    columns:
+      - name: opportunity_id
+        description: Primary key.
+        data_tests:
+
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: skill
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('skill_patterns')
+                field: skill
+      - name: area
+        data_tests:
+          - not_null
+          

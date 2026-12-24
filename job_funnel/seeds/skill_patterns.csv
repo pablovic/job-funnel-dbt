@@ -1,0 +1,34 @@
+skill,area,pattern
+SQL,Core,\msql\M
+Python,Core,\mpython\M
+Stakeholder work,Core,stakeholder
+dbt,Transformation,\mdbt\M
+Data modeling,Modeling,data model
+"Dimensional modeling (Kimball, star schema)",Modeling,dimensional|kimball|star schema|fact table
+Semantic layer / metrics layer,Modeling,semantic (layer|model)|metricflow|lookml|cube\.dev|metrics? layer
+Git / version control,Engineering practice,github|gitlab|\mgit\M|version control
+CI/CD,Engineering practice,ci ?/ ?cd|continuous integration
+Testing,Engineering practice,unit test|testing|dbt test
+Data quality / contracts / observability,Engineering practice,data quality|great expectations|data contract|observability
+Governance / lineage / catalog,Engineering practice,governance|lineage|data catalog
+Terraform,Engineering practice,terraform
+Airflow,Orchestration & ingestion,airflow
+Dagster / Prefect,Orchestration & ingestion,dagster|prefect
+Fivetran / Airbyte / dlt,Orchestration & ingestion,fivetran|airbyte|\mdlt\M
+Spark / PySpark,Orchestration & ingestion,\m(py)?spark\M
+Snowflake,Warehouse & cloud,\msnowflake\M
+Databricks,Warehouse & cloud,databricks
+BigQuery,Warehouse & cloud,bigquery|big query
+Redshift,Warehouse & cloud,redshift
+Lakehouse / Iceberg / Delta,Warehouse & cloud,iceberg|delta lake|lakehouse
+AWS,Warehouse & cloud,\maws\M|amazon web services
+GCP,Warehouse & cloud,\mgcp\M|google cloud
+Azure / Fabric,Warehouse & cloud,\mazure\M|microsoft fabric
+Power BI,BI tools,power ?bi
+Tableau,BI tools,tableau
+Looker / LookML,BI tools,looker|lookml
+AI / LLMs / agents,AI,\mllms?\M|genai|generative ai|\mai agents?\M|agentic|\mrag\M|large language|openai|anthropic|\mclaude\M|copilot|prompt
+Experimentation / A-B tests,Analysis,a/b test|\mab test|experimentation|experiment design|causal
+Statistics,Analysis,statistic|regression|hypothesis
+Excel,Analysis,\mexcel\M
+English stated,Language,english|inglés|inglês
