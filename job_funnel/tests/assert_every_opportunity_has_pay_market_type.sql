@@ -6,4 +6,4 @@ from {{ ref('stg_job_funnel__opportunities') }} o
 left join {{ ref('int_opportunities__pay_market') }} p
     on o.opportunity_id = p.opportunity_id
 where p.opportunity_id is null
-and p.vertical = 'job'
+and o.vertical = 'job'
