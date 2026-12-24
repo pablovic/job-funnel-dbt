@@ -30,8 +30,8 @@ models:
   job_funnel:
     staging:
       +materialized: view
-  intermediate:
-    +materialized: view
+    intermediate:
+      +materialized: view
 
 seeds:                    
   job_funnel:         

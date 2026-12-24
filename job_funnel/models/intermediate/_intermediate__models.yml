@@ -1,0 +1,24 @@
+#One row per job posting (vertical = job), with its title family. 
+#The role part of the title (before " — "), lowercased, is matched against the regex rules in title_family_rules; the lowest priority wins, and .* is the fallback, so every posting gets a family.
+
+
+models:
+  - name: int_opportunities__title_family
+    description: One row per opportunity in the job funnel.
+    columns:
+      - name: opportunity_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: title_family
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('title_family_rules')
+                field: family
