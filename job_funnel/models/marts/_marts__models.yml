@@ -1,0 +1,56 @@
+models:
+  - name: dim_postings
+    description: one row per job posting, whether or not it has been labeled, and pay is null when the published range is impossible.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_funnel__opportunities')
+                field: opportunity_id
+      - name: title_family
+        data_tests:
+          - not_null
+      - name: pay_market
+        data_tests:
+          - not_null
+      - name: company
+        data_tests:
+          - not_null
+
+
+
+  - name: fct_applications
+    description: one row per application event.
+    columns:
+      - name: application_id
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_postings')
+                field: opportunity_id
+      - name: applied_at
+        data_tests:
+          - not_null
+
+
+  - name: fct_posting_skills
+    description: one row per posting and skill it mentions.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_postings')
+                field: opportunity_id
+      - name: skill
+        data_tests:
+          - not_null
