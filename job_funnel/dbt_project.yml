@@ -32,9 +32,11 @@ models:
       +materialized: view
     intermediate:
       +materialized: view
+    marts:
+      +materialized: table
 
 seeds:                    
   job_funnel:         
     title_family_rules:          
       +column_types:      
-        priority: integer  
+        priority: integer
