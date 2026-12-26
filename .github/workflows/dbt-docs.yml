@@ -1,0 +1,41 @@
+name: dbt docs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: job_funnel          # the folder holding dbt_project.yml
+    env:
+      DBT_NEON_HOST: ${{ vars.DBT_NEON_HOST }}            # a variable
+      DBT_NEON_PASSWORD: ${{ secrets.DBT_NEON_PASSWORD }} # a secret
+      DBT_PROFILES_DIR: ./ci                 # where dbt looks for profiles.yml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install dbt-core==1.12.7 dbt-postgres==1.11.0
+      - run: dbt docs generate --static
+      - run: mkdir site
+      - run: cp target/static_index.html site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: job_funnel/site
+
+  deploy:
+    needs: docs
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
