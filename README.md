@@ -52,3 +52,6 @@ The query for the first check is in [`dashboard_families.sql`](job_funnel/analys
 - Skills are found with regex patterns, so a mention is not always a requirement.
 - Pay market is inferred from the posting's location text. When the text isn't clear, the value is `unknown`.
 - The source database is private, so the project can be read here but not run without access.
+
+
+**Docs and lineage:** https://pablovic.github.io/job-funnel-dbt/
