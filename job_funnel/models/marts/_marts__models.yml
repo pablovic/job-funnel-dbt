@@ -1,8 +1,9 @@
 models:
   - name: dim_postings
-    description: one row per job posting, whether or not it has been labeled, and pay is null when the published range is impossible.
+    description: "One row per job posting, reviewed or not."
     columns:
       - name: opportunity_id
+        description: "Primary key. Identifies one job posting."
         data_tests:
           - unique
           - not_null
@@ -11,25 +12,34 @@ models:
                 to: ref('stg_job_funnel__opportunities')
                 field: opportunity_id
       - name: title_family
+        description: "Group of similar job titles, for example BI Developer belongs to BI. Assigned by the regex rules in the title_family_rules seed; the lowest priority number wins."
         data_tests:
           - not_null
       - name: pay_market
+        description: "Which market's pay level the posting likely follows. One of us_rate, latam_rate, brazil_local, global, other_country or unknown. It is not the pay amount."
         data_tests:
           - not_null
       - name: company
+        description: "Company name, taken from the posting title."
         data_tests:
           - not_null
-
-
+      - name: verdict
+        description: "My manual review of the posting. Null means not reviewed yet."
+      - name: comp_usd_year_min
+        description: "Lowest yearly pay in USD. Null when no pay was found, or when the published minimum is above the maximum."
+      - name: comp_usd_year_max
+        description: "Highest yearly pay in USD. Null when no pay was found, or when the published minimum is above the maximum."
 
   - name: fct_applications
-    description: one row per application event.
+    description: "One row per application, with one date column per stage it reached."
     columns:
       - name: application_id
+        description: "Primary key. Identifies one application."
         data_tests:
           - unique
           - not_null
       - name: opportunity_id
+        description: "The posting I applied to."
         data_tests:
           - not_null
           - relationships:
@@ -37,14 +47,28 @@ models:
                 to: ref('dim_postings')
                 field: opportunity_id
       - name: applied_at
+        description: "When I applied."
         data_tests:
           - not_null
-
+      - name: cv_variant
+        description: "CV version I sent: ic or lead."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ic', 'lead']
+      - name: first_response_at
+        description: "First real answer from the company: screening, technical, onsite, offer or rejection. Automatic acknowledgments, ghosting and my own withdrawals do not count. Null means no answer so far."
+      - name: acknowledged_at
+        description: "When the company confirmed it received the application. Null means no confirmation was recorded."
+      - name: ghosted_at
+        description: "When I marked the application as ghosted. This is my decision, not a company response, and a company can still answer later."
 
   - name: fct_posting_skills
-    description: one row per posting and skill it mentions.
+    description: "One row per posting and skill it mentions. Postings with no matching skill have no rows here."
     columns:
       - name: opportunity_id
+        description: "The posting that mentions the skill."
         data_tests:
           - not_null
           - relationships:
@@ -52,5 +76,6 @@ models:
                 to: ref('dim_postings')
                 field: opportunity_id
       - name: skill
+        description: "Skill found in the posting text by the regex patterns in the skill_patterns seed. Mentioned does not always mean required."
         data_tests:
           - not_null

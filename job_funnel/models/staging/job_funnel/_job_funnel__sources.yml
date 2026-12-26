@@ -21,6 +21,6 @@ sources:
       - name: application_events
         description: one stage change of an application
       - name: companies
-        description: one company
+        description: "one company, Not modelled yet. Used only to check that company_id / source_id values exist."
       - name: sources
-        description: one configured job board adapter
+        description: "one configured job board adapter. Not modelled yet. Used only to check that company_id / source_id values exist."
