@@ -45,7 +45,7 @@ The query for the first check is in [`dashboard_families.sql`](job_funnel/analys
 
 ## Quality
 
-- 84 data tests, run with every `dbt build`.
+- 85 data tests, run with every `dbt build`.
 - Every pull request builds the whole project on a separate database branch. `main` only accepts a merge when that build passes.
 - One test warns on purpose: a posting was published with a minimum pay above its maximum. The error is in the source, so it stays visible instead of being hidden.
 
