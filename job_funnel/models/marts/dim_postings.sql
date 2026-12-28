@@ -19,7 +19,8 @@ d.remote,
 case when d.comp_usd_year_min > d.comp_usd_year_max then null else d.comp_usd_year_min end as comp_usd_year_min,
 case when d.comp_usd_year_min > d.comp_usd_year_max then null else d.comp_usd_year_max end as comp_usd_year_max,
 l.verdict,
-split_part(o.title, ' — ', 2) as company
+split_part(o.title, ' — ', 2) as company,
+lower(coalesce(o.raw_text, '')) ~ 'latam|latin america|brazil|brasil' as mentions_latam_brazil
 from opportunities o
 left join {{ ref('int_opportunities__title_family') }} f
     on o.opportunity_id = f.opportunity_id

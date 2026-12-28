@@ -19,6 +19,10 @@ models:
         description: "Which market's pay level the posting likely follows. One of us_rate, latam_rate, brazil_local, global, other_country or unknown. Based on location, pay currency and language; it is not the pay amount."
         data_tests:
           - not_null
+      - name: mentions_latam_brazil
+        description: "True when the posting text mentions LatAm, Latin America or Brazil. A mention does not mean they hire there."
+        data_tests:
+          - not_null
       - name: company
         description: "Company name, taken from the posting title."
         data_tests:
