@@ -52,7 +52,7 @@ The query for the first check is in [`dashboard_families.sql`](job_funnel/analys
 ## Limits
 
 - Skills are found with regex patterns, so a mention is not always a requirement.
-- Pay market is inferred from the posting's location text. When the text isn't clear, the value is `unknown`.
+- Pay market is inferred from the posting's location, pay currency and language. When they aren't clear, the value is `unknown`.
 - The source database is private, so the project can be read here but not run without access.
 
 

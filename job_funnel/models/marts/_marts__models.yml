@@ -16,7 +16,7 @@ models:
         data_tests:
           - not_null
       - name: pay_market
-        description: "Which market's pay level the posting likely follows. One of us_rate, latam_rate, brazil_local, global, other_country or unknown. It is not the pay amount."
+        description: "Which market's pay level the posting likely follows. One of us_rate, latam_rate, brazil_local, global, other_country or unknown. Based on location, pay currency and language; it is not the pay amount."
         data_tests:
           - not_null
       - name: company
