@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics engineer job market · Job Funnel in dbt</title>
+<meta name="description" content="What separates analytics engineer postings from analyst postings, measured on 1,751 real job postings with dbt.">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#191919;--ink2:#5f5f5f;--line:#e4e4e4;--muted:#a3a3a3;--main:#257de0;--track:#cfcfcf;--tip:#191919;--tipink:#ffffff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#a6a6a6;--line:#333333;--muted:#7d7d7d;--main:#338ced;--track:#4a4a4a;--tip:#efefef;--tipink:#191919}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:56px 24px 72px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.02em;font-weight:650;margin:0 0 16px;text-wrap:balance;max-width:18ch}
+h2{font-size:1.3rem;line-height:1.3;font-weight:650;letter-spacing:-.005em;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+.lede{font-size:1.12rem}
+.note{color:var(--ink2);font-size:.93rem}
+section{margin-top:52px}
+a{color:var(--main);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.row:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.9rem;margin:14px 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.chart{--lab:270px;--gap:62px;position:relative}
+.axis,.row{display:grid;grid-template-columns:var(--lab) 1fr var(--gap);column-gap:14px;align-items:center}
+.axis{font-size:.8rem;color:var(--ink2);height:24px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.axis b{font-weight:400;text-align:right}
+.row{min-height:28px;border-radius:4px}
+.row:hover,.row:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{text-align:right;font-size:.92rem;line-height:1.25}
+.plot{position:relative;align-self:stretch;min-height:28px;background:linear-gradient(var(--line),var(--line)) 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50%/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 100%/1px 100% no-repeat}
+.bar{position:absolute;top:calc(50% - 1px);height:2px;background:var(--track)}
+.dot{position:absolute;top:calc(50% - 6px);width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.ae{background:var(--main)}.an{background:var(--muted)}
+.gap{text-align:right;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--ink2)}
+button{font:inherit;font-size:.92rem;color:var(--ink);background:none;border:1px solid var(--track);border-radius:6px;padding:7px 14px;margin-top:14px;cursor:pointer}
+button:hover{border-color:var(--ink2)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--tip);color:var(--tipink);font-size:.86rem;line-height:1.45;padding:8px 11px;border-radius:6px;max-width:260px;opacity:0}
+.frow{display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center;min-height:34px}
+.fbar{display:flex;align-items:center;gap:9px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.fbar i{height:14px;border-radius:0 4px 4px 0;background:var(--muted);flex:none}
+.frow.on .fbar i{background:var(--main)}.frow.on .lab{font-weight:650}
+.fbar span{color:var(--ink2);white-space:nowrap}
+details{margin-top:18px}
+summary{cursor:pointer;font-size:.93rem;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px}
+th,td{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+ol{margin:14px 0 0;padding-left:22px;max-width:68ch}ol li{margin-bottom:9px;padding-left:4px}
+ul{margin:10px 0 0;padding-left:20px;max-width:68ch}ul li{margin-bottom:7px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink2)}
+@media (max-width:640px){main{padding:36px 16px 56px}.chart{--lab:128px;--gap:44px}.axis,.row{column-gap:9px}.lab{font-size:.82rem}.row{min-height:36px}.frow{grid-template-columns:112px 1fr;column-gap:9px}.fbar i{max-width:46%}.fbar span{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>The analytics engineer job is bigger than its title</h1>
+<p class="lede" id="lede"></p>
+<p class="note">Data as of December 28, 2026 · <span id="total"></span> real job postings, modeled and tested with dbt</p>
+</header>
+
+<section>
+<h2>dbt and Python separate the role from analyst work</h2>
+<p class="note" id="skillnote"></p>
+<div class="legend"><span><i class="ae"></i>Analytics engineer titles</span><span><i class="an"></i>Analyst and BI titles</span></div>
+<div class="chart">
+<div class="axis"><span></span><div class="ticks"><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div><b>Gap</b></div>
+<div id="skills"></div>
+</div>
+<button id="more" type="button" aria-expanded="false">Show all 33 skills</button>
+<details><summary>See the numbers as a table</summary><div class="scroll"><table><thead><tr><th>Skill</th><th>Area</th><th class="n">Analytics engineer</th><th class="n">Analyst and BI</th><th class="n">Gap (points)</th></tr></thead><tbody id="tbl"></tbody></table></div></details>
+</section>
+
+<section>
+<h2 id="dbttitle"></h2>
+<p class="note">Postings that mention dbt, by job family. Searching only for the title misses most of them.</p>
+<div id="fams" style="margin-top:14px"></div>
+</section>
+
+<section>
+<h2>How the numbers get here</h2>
+<ol>
+<li><strong>Collect.</strong> A Python pipeline pulls postings into Postgres every day with GitHub Actions.</li>
+<li><strong>Model.</strong> When the pull finishes, dbt rebuilds the project: 5 staging models, 3 intermediate and a star schema with 3 marts. <a href="https://github.com/pablovic/job-funnel-dbt">See the code</a>.</li>
+<li><strong>Test.</strong> 85 data tests run on every build and on every pull request. Nothing merges to main if one fails.</li>
+<li><strong>Document.</strong> The lineage graph and column descriptions update on every merge. <a href="https://pablovic.github.io/job-funnel-dbt/">Open the dbt docs</a>.</li>
+<li><strong>Show.</strong> This page is a dated snapshot of the marts, so it needs no database access.</li>
+</ol>
+</section>
+
+<section>
+<h2>What to keep in mind</h2>
+<ul>
+<li id="small"></li>
+<li>A skill counts when the text mentions it. A mention is not always a requirement.</li>
+<li>Job family comes from the title only, using ordered rules kept in a dbt seed.</li>
+<li>The postings come from the sources this pipeline follows, with a focus on remote and Latin American roles. They are not the whole market.</li>
+</ul>
+</section>
+
+<footer>Built by Pablo Vicens · <a href="https://github.com/pablovic/job-funnel-dbt">Code</a> · <a href="https://pablovic.github.io/job-funnel-dbt/">dbt docs</a></footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+// Counts from the marts dim_postings and fct_posting_skills. To refresh the page, replace DATA and the date.
+var DATA={total:1751,ae:49,an:697,data:995,
+skills:[["dbt","Transformation",28,48,154],["Python","Core",36,189,420],["Git / version control","Engineering practice",27,61,171],["Data modeling","Modeling",26,67,161],["SQL","Core",40,319,555],["Airflow","Orchestration & ingestion",19,22,111],["Governance / lineage / catalog","Engineering practice",21,53,125],["Dimensional modeling (Kimball, star schema)","Modeling",18,34,87],["CI/CD","Engineering practice",17,36,136],["Data quality / contracts / observability","Engineering practice",20,96,191],["Stakeholder work","Core",29,233,352],["Semantic layer / metrics layer","Modeling",14,22,49],["Testing","Engineering practice",18,104,179],["Looker / LookML","BI tools",14,74,106],["BigQuery","Warehouse & cloud",12,49,118],["Snowflake","Warehouse & cloud",13,64,149],["Spark / PySpark","Orchestration & ingestion",11,41,139],["Terraform","Engineering practice",7,12,48],["Lakehouse / Iceberg / Delta","Warehouse & cloud",8,28,88],["Databricks","Warehouse & cloud",10,60,158],["GCP","Warehouse & cloud",9,46,124],["Fivetran / Airbyte / dlt","Orchestration & ingestion",6,6,25],["AI / LLMs / agents","AI",17,163,273],["AWS","Warehouse & cloud",10,70,186],["Redshift","Warehouse & cloud",6,14,55],["Power BI","BI tools",16,163,230],["Azure / Fabric","Warehouse & cloud",9,75,152],["Tableau","BI tools",10,93,130],["Dagster / Prefect","Orchestration & ingestion",2,3,27],["Statistics","Analysis",7,79,126],["Experimentation / A-B tests","Analysis",2,46,88],["English stated","Language",17,272,382],["Excel","Analysis",3,130,144]],
+families:[["Data / business analyst",569,37],["Data engineer",161,69],["Data science / ML",88,9],["BI",65,5],["Product / growth analyst",63,6],["Analytics engineer",49,28]]};
+(function(){
+var $=function(i){return document.getElementById(i)},el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var dbt=DATA.skills.filter(function(s){return s[0]==='dbt'})[0],xl=DATA.skills.filter(function(s){return s[0]==='Excel'})[0];
+var other=dbt[4]-dbt[2];
+$('total').textContent=DATA.total.toLocaleString('en-US');
+$('lede').textContent='Only '+DATA.ae+' of '+DATA.data+' data postings are titled analytics engineer, but '+dbt[4]+' mention dbt, the tool at the center of the role. It shows up in '+(dbt[4]/DATA.ae).toFixed(1)+' times as many postings as the title.';
+$('dbttitle').textContent=Math.round(100*other/dbt[4])+'% of the data postings that mention dbt have another title';
+$('skillnote').textContent='Share of postings that mention each skill, sorted by the gap. dbt appears in '+Math.round(100*dbt[2]/DATA.ae)+'% of analytics engineer postings and '+Math.round(100*dbt[3]/DATA.an)+'% of analyst ones. Excel goes the other way: '+Math.round(100*xl[2]/DATA.ae)+'% against '+Math.round(100*xl[3]/DATA.an)+'%.';
+$('small').textContent='There are only '+DATA.ae+' analytics engineer postings, so one posting moves its share by about 2 points. Read the shares as direction, not precision.';
+var tip=$('tip');
+function show(e,h,lines){tip.replaceChildren(el('strong','',h));lines.forEach(function(l){tip.appendChild(el('div','',l))});var r=e.currentTarget.getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.bottom;tip.style.opacity=1;var w=tip.offsetWidth,ht=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';tip.style.top=(y+18+ht>innerHeight?y-ht-12:y+18)+'px'}
+function hide(){tip.style.opacity=0}
+function wire(n,h,l){var f=function(e){show(e,h,l)};n.tabIndex=0;n.addEventListener('pointermove',f);n.addEventListener('focus',f);n.addEventListener('pointerleave',hide);n.addEventListener('blur',hide);n.setAttribute('aria-label',h+'. '+l.join('. '))}
+var open=false;
+function draw(){var box=$('skills');box.replaceChildren();
+DATA.skills.slice(0,open?33:12).forEach(function(s){var a=100*s[2]/DATA.ae,b=100*s[3]/DATA.an,g=Math.round(a-b);
+var r=el('div','row');r.setAttribute('role','img');r.appendChild(el('div','lab',s[0]));var p=el('div','plot');
+var l=el('div','bar');l.style.left=Math.min(a,b)+'%';l.style.width=Math.abs(a-b)+'%';p.appendChild(l);
+[['an',b],['ae',a]].forEach(function(d){var o=el('div','dot '+d[0]);o.style.left=d[1]+'%';p.appendChild(o)});
+r.appendChild(p);r.appendChild(el('div','gap',(g>0?'+':g<0?'\u2212':'')+Math.abs(g)));
+wire(r,s[0],['Analytics engineer: '+s[2]+' of '+DATA.ae+' ('+Math.round(a)+'%)','Analyst and BI: '+s[3]+' of '+DATA.an+' ('+Math.round(b)+'%)']);box.appendChild(r)})}
+draw();
+$('more').onclick=function(){open=!open;this.textContent=open?'Show the top 12':'Show all 33 skills';this.setAttribute('aria-expanded',open);draw()};
+DATA.skills.forEach(function(s){var a=100*s[2]/DATA.ae,b=100*s[3]/DATA.an,tr=el('tr');tr.appendChild(el('td','',s[0]));tr.appendChild(el('td','',s[1]));tr.appendChild(el('td','n',a.toFixed(1)+'%'));tr.appendChild(el('td','n',b.toFixed(1)+'%'));tr.appendChild(el('td','n',(a-b).toFixed(1).replace('-','\u2212')));$('tbl').appendChild(tr)});
+var f=DATA.families.slice().sort(function(x,y){return y[2]-x[2]}),mx=f[0][2];
+f.forEach(function(d){var r=el('div','frow'+(d[0]==='Analytics engineer'?' on':''));r.appendChild(el('div','lab',d[0]));var b=el('div','fbar'),i=el('i');i.style.width=(62*d[2]/mx)+'%';b.appendChild(i);b.appendChild(el('strong','',d[2]));b.appendChild(el('span','',Math.round(100*d[2]/d[1])+'% of '+d[1]));r.appendChild(b);$('fams').appendChild(r)});
+})();
+</script>
+</body>
+</html>

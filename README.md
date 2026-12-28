@@ -8,6 +8,8 @@ The postings are real. A separate pipeline collects them into Postgres; this pro
 
 **Stack:** dbt Core · Postgres (Neon) · GitHub Actions
 
+**Dashboard:** https://pablovic.github.io/job-funnel-dbt/dashboard/
+
 ## Check against a reference
 
 The project replaces logic that used to live inside a dashboard's queries. To prove nothing changed, I rebuilt the dashboard's numbers from the dbt models and compared them.
@@ -16,6 +18,7 @@ The project replaces logic that used to live inside a dashboard's queries. To pr
 |---|---|
 | Family table: 7 job families × 8 measures | **56 of 56 values match** |
 | Skill counts | **33 of 33 skills match** |
+| Analytics engineer list | **49 of 49 rows match** |
 
 The query for the first check is in [`dashboard_families.sql`](job_funnel/analyses/dashboard_families.sql).
 
