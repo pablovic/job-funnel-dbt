@@ -8,7 +8,7 @@ The postings are real. A separate pipeline collects them into Postgres; this pro
 
 **Stack:** dbt Core · Postgres (Neon) · GitHub Actions
 
-**Dashboard:** https://pablovic.github.io/job-funnel-dbt/dashboard/
+**Dashboard:** https://pablovic.github.io/job-funnel-dbt/dashboard/?v=2
 
 ## Check against a reference
 
