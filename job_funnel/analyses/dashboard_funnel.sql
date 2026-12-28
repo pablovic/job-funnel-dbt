@@ -1,23 +1,4 @@
 
-with applications as (
-    select
-    a.opportunity_id,
-    count(distinct a.application_id) filter (where a.applied_at is not null) as applied,
-    count(distinct a.application_id) filter (where a.screened_at is not null) as screens,
-    count(distinct a.application_id) filter (where a.rejected_at is not null) as rejected,
-    count(distinct a.application_id) filter (where a.ghosted_at is not null) as ghosted
-    from {{ ref('fct_applications') }} a
-    group by a.opportunity_id
-), skills as (
-    select
-    s.opportunity_id,
-    s.skill,
-    count(distinct s.skill) as skill_count
-    from {{ ref('fct_posting_skills') }} s
-    group by s.opportunity_id, s.skill
-
-)
-
 
 select
     count(*) as captured,

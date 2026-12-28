@@ -23,6 +23,8 @@ jobs:
       - run: dbt docs generate --static
       - run: mkdir site
       - run: cp target/static_index.html site/index.html
+      - run: mkdir site/dashboard
+      - run: cp ../dashboard/index.html site/dashboard/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: job_funnel/site
