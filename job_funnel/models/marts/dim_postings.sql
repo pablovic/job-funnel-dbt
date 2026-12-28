@@ -17,7 +17,7 @@ m.pay_market,
 d.seniority,
 d.remote,
 case when d.comp_usd_year_min > d.comp_usd_year_max then null else d.comp_usd_year_min end as comp_usd_year_min,
-d.comp_usd_year_max,
+case when d.comp_usd_year_min > d.comp_usd_year_max then null else d.comp_usd_year_max end as comp_usd_year_max,
 l.verdict,
 split_part(o.title, ' — ', 2) as company
 from opportunities o
