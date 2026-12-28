@@ -3,7 +3,9 @@
 A dbt project that turns raw job postings into a small, tested star schema for analyzing the data job market: which roles are posted, which skills they mention and which market sets the pay.
 
 The postings are real. A separate pipeline collects them into Postgres; this project does everything after that.
+
 **Docs and lineage:** https://pablovic.github.io/job-funnel-dbt/
+
 **Stack:** dbt Core · Postgres (Neon) · GitHub Actions
 
 ## Check against a reference

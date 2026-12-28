@@ -40,3 +40,9 @@ seeds:
     title_family_rules:          
       +column_types:      
         priority: integer
+
+
+marts:
+     +materialized: table
+     +grants:
+        select: ['"Database_assistant"']
